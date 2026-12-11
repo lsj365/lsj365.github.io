@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>플레이바스켓 | 영상 속 아이템</title>
+<meta name="description" content="플레이바스켓 릴스에 나온 아이템 모음">
+<style>
+  :root { --bg:#fff7f0; --ink:#222; --sub:#777; --accent:#ff5a36; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width:520px; margin:0 auto; padding:16px 16px 40px; }
+  .ad { font-size:12px; color:var(--sub); background:#fff; border:1px solid #eee; border-radius:10px; padding:8px 10px; line-height:1.5; }
+  header { text-align:center; margin:18px 0 12px; }
+  header h1 { font-size:22px; margin:0; }
+  header p { margin:6px 0 0; color:var(--sub); font-size:14px; }
+  .find { display:flex; gap:8px; margin:14px 0 18px; }
+  .find input { flex:1; font-size:18px; padding:12px 14px; border:2px solid #ffd2c4; border-radius:12px; outline:none; }
+  .find input:focus { border-color:var(--accent); }
+  .find button { font-size:16px; font-weight:700; padding:0 18px; border:0; border-radius:12px; background:var(--accent); color:#fff; }
+  .card { position:relative; display:flex; gap:12px; align-items:center; background:var(--card); border-radius:16px; padding:10px; margin-bottom:12px; text-decoration:none; color:inherit; box-shadow:0 2px 10px rgba(0,0,0,.06); transition:transform .1s; }
+  .card:active { transform:scale(.98); }
+  .card.hit { outline:3px solid var(--accent); }
+  .card img { width:92px; height:92px; border-radius:12px; object-fit:cover; flex:none; background:#eee; }
+  .no { position:absolute; left:4px; top:4px; min-width:30px; height:30px; padding:0 8px; border-radius:15px; background:var(--accent); color:#fff; font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,.2); }
+  .info { display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .info b { font-size:16px; line-height:1.35; }
+  .tag { font-size:12px; color:var(--sub); }
+  .go { font-size:14px; font-weight:700; color:var(--accent); }
+  .msg { text-align:center; color:var(--sub); font-size:14px; min-height:20px; }
+  footer { text-align:center; margin-top:24px; font-size:13px; }
+  footer a { color:var(--sub); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ad">[광고] 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>가격·배송·재고는 쿠팡 상품 페이지에서 꼭 확인하세요.</div>
+  <header>
+    <h1>🧺 플레이바스켓</h1>
+    <p>릴스에서 본 번호를 눌러 바로 찾으세요</p>
+  </header>
+  <form class="find" onsubmit="go(event)">
+    <input id="q" type="number" inputmode="numeric" placeholder="영상 번호 (예: 3)">
+    <button>찾기</button>
+  </form>
+  <div class="msg" id="msg"></div>
+  
+    <a class="card" id="n3" href="https://link.coupang.com/a/jmxYJRUIV2" target="_blank" rel="sponsored noopener">
+      <span class="no">3</span>
+      <img src="img/3.jpg" alt="" loading="lazy">
+      <span class="info"><b>히트키퍼 신소재 문풍지 MAX 5m 2개입</b><span class="tag">겨울 외풍 차단</span><span class="go">쿠팡에서 보기 →</span></span>
+    </a>
+    <a class="card" id="n2" href="https://link.coupang.com/a/eiYI7ng3EG" target="_blank" rel="sponsored noopener">
+      <span class="no">2</span>
+      <img src="img/2.jpg" alt="" loading="lazy">
+      <span class="info"><b>분수물총 물꽃놀이 대용량 펌프 물총</b><span class="go">쿠팡에서 보기 →</span></span>
+    </a>
+    <a class="card" id="n1" href="https://link.coupang.com/a/egk84pCJwq" target="_blank" rel="sponsored noopener">
+      <span class="no">1</span>
+      <img src="img/1.jpg" alt="" loading="lazy">
+      <span class="info"><b>강아지 휴대용 물병</b><span class="go">쿠팡에서 보기 →</span></span>
+    </a>
+  <footer><a href="https://www.instagram.com/play_basket2026/" target="_blank" rel="noopener">인스타그램 @play_basket2026</a></footer>
+</div>
+<script>
+function go(e) {
+  e.preventDefault();
+  var n = document.getElementById('q').value.trim(), el = document.getElementById('n' + n), m = document.getElementById('msg');
+  document.querySelectorAll('.card.hit').forEach(function (c) { c.classList.remove('hit'); });
+  if (!el) { m.textContent = n ? n + '번 상품이 아직 없어요' : ''; return; }
+  m.textContent = ''; el.classList.add('hit'); el.scrollIntoView({behavior:'smooth', block:'center'});
+}
+// 주소 끝에 #3 처럼 번호가 붙어 오면 그 상품을 표시
+if (location.hash) { var h = location.hash.replace('#', '').replace('n', ''); document.getElementById('q').value = h; go({preventDefault:function(){}}); }
+</script>
+</body>
+</html>
